@@ -589,7 +589,6 @@ const getTodayBirthdays = async (req, res) => {
   }
 };
 
-
 const acceptTerms = async (req, res) => {
   try {
     const userId = req.user?.id;
@@ -620,7 +619,6 @@ const acceptTerms = async (req, res) => {
       message: "Términos y condiciones aceptados correctamente.",
       termsAccepted: true,
     });
-
   } catch (error) {
     console.error("Error al aceptar términos:", error);
 

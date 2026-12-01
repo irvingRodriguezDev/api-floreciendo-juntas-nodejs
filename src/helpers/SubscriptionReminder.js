@@ -1,4 +1,3 @@
-
 const generateSubscriptionReminder = (user, subscription) => {
   const renewalDate = new Date(subscription.next_renewal);
   const timeZone = "America/Mexico_City";
@@ -20,7 +19,7 @@ const generateSubscriptionReminder = (user, subscription) => {
     }).formatToParts(date);
 
     const values = Object.fromEntries(
-      parts.map(({ type, value }) => [type, value])
+      parts.map(({ type, value }) => [type, value]),
     );
 
     return Date.UTC(values.year, values.month - 1, values.day);
@@ -28,29 +27,33 @@ const generateSubscriptionReminder = (user, subscription) => {
 
   const daysRemaining = Math.max(
     0,
-    Math.round((getDate(renewalDate) - getDate(new Date())) / 86400000)
+    Math.round((getDate(renewalDate) - getDate(new Date())) / 86400000),
   );
 
   const formattedDays = String(daysRemaining).padStart(2, "0");
 
   const escapeHTML = (value = "") =>
-    String(value).replace(/[&<>"']/g, char =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[char]
+    String(value).replace(
+      /[&<>"']/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char],
     );
 
   const name = escapeHTML(user.name || "Usuario");
 
-  const formattedAmount = Number(subscription.amount ?? 200)
-    .toLocaleString("es-MX", {
+  const formattedAmount = Number(subscription.amount ?? 200).toLocaleString(
+    "es-MX",
+    {
       style: "currency",
       currency: "MXN",
-    });
+    },
+  );
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -343,7 +346,12 @@ const generateSubscriptionReminder = (user, subscription) => {
         </div>
 
         <div class="footer">
-            <p class="footer-brand">Floreciendo Juntas</p>
+                <img
+                src="https://cdn.floreciendojuntas.com/production/statics/LOGOTIPO+FLORECIENDO+JUNTAS+negro.png"
+                alt="Floreciendo Juntas"
+                class="logo"
+                width="220"
+            >
             <p class="footer-meta">
                 Este es un mensaje automático para recordarte tu próxima renovación.
                 <br>

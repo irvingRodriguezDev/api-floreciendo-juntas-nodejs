@@ -92,7 +92,6 @@ const User = sequelize.define(
       type: DataTypes.BOOLEAN,
       allowNull: false,
       defaultValue: false,
-      field: "t&c",
     },
     termsAcceptedAt: {
       type: DataTypes.DATE,
